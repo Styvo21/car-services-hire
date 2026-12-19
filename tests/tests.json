@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Add and update a vehicle",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "vehicle inventory create/read/update",
+      "persistent database records"
+    ],
+    "description": "Verifies a vehicle can be added, edited and remains updated after refresh.",
+    "steps": [
+      "Open Vehicles and add a vehicle named Toyota Premio with a daily rate of 3500",
+      "Edit its daily rate to 4000 and save",
+      "Refresh the app"
+    ],
+    "expected": "Toyota Premio is listed with a daily rate of KSh 4,000."
+  },
+  {
+    "name": "Record and complete a booking",
+    "viewport": "desktop",
+    "covers": [
+      "booking creation",
+      "booking status updates",
+      "booking customer details"
+    ],
+    "description": "Verifies a booking can be recorded and its status changed.",
+    "steps": [
+      "Create a booking for a listed vehicle with customer name, phone and dates",
+      "Open Bookings and mark the booking as Completed",
+      "Refresh the app"
+    ],
+    "expected": "The booking remains visible with the customer details and Completed status."
+  },
+  {
+    "name": "Validate vehicle details and delete a vehicle",
+    "viewport": "mobile",
+    "covers": [
+      "required-field validation",
+      "vehicle deletion confirmation",
+      "mobile responsive layout"
+    ],
+    "description": "Verifies incomplete vehicle forms are rejected and deletion requires confirmation.",
+    "steps": [
+      "Open the add vehicle form and submit it without a vehicle name",
+      "Confirm a validation message appears",
+      "Add a test vehicle, choose Delete and confirm the action"
+    ],
+    "expected": "The empty form is rejected and the confirmed vehicle deletion removes the vehicle from the inventory."
+  }
+]
